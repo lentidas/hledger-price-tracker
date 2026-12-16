@@ -1,0 +1,34 @@
+---
+name: "changes-filter"
+
+# Reusable workflow that tells the calling workflow which filters of .github/path-filters.yaml match the changed files.
+# The filtering is done by the callers at job level instead of with `on.<event>.paths`, because a workflow that is not
+# triggered never reports its checks, which would leave the required checks of the `main` ruleset pending forever.
+on:
+  workflow_call:
+    outputs:
+      tests:
+        description: "Go code, Go modules, mise configuration or the tests workflow changed"
+        value: ${{ jobs.changes-filter.outputs.tests }}
+
+permissions:
+  contents: read
+
+jobs:
+  changes-filter:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      pull-requests: read # Lists the files of a pull request through the API.
+    outputs:
+      tests: ${{ steps.filter.outputs.tests }}
+
+    steps:
+    - name: Check out repository
+      uses: actions/checkout@v7.0.1
+
+    - name: Check which files changed against the filters
+      id: filter
+      uses: dorny/paths-filter@v4.0.3
+      with:
+        filters: .github/path-filters.yaml

@@ -1,12 +1,13 @@
 {
-  "customManagers": [
+  "$schema": "https://docs.renovatebot.com/renovate-schema.json",
+  "packageRules": [
     {
-      "customType": "regex",
-      "fileMatch": ["^\\.github/workflows/semantic-release\\.yaml$"],
-      "matchStrings": [
-        "(?<depName>[a-z\\/\\-@]*)@(?<currentValue>(0|[1-9]\\d*)\\.(0|[1-9]\\d*)\\.(0|[1-9]\\d*))"
-      ],
-      "datasourceTemplate": "npm"
+      "description": "Bump the go directive of go.mod along with new Go releases, which Renovate does not do by default. It is the only place the Go version is declared, since mise reads it from there.",
+      "matchManagers": ["gomod"],
+      "matchFileNames": ["go.mod"],
+      "matchDepNames": ["go"],
+      "matchDepTypes": ["golang"],
+      "rangeStrategy": "bump"
     }
   ]
 }

@@ -1,5 +1,17 @@
-[tools]
-go = "1.26.3"
+# The Go version is the go directive of go.mod, the only place it is declared, so that the toolchain used here, in CI and
+# for releases cannot drift from the one the module requires. Renovate bumps it there (see .renovaterc.json).
+[settings]
+idiomatic_version_file_enable_tools = ["go"]
 
-[tasks.go-test]
-run = "go test -v -cover ./..."
+[tasks.build]
+description = "Build the binary"
+run = "go build -v ./..."
+
+[tasks.vet]
+description = "Run go vet"
+run = "go vet ./..."
+
+# The tests query the rate-limited demo endpoints of the APIs, so the packages are tested one at a time.
+[tasks.test]
+description = "Run the tests"
+run = "go test -p 1 -cover ./..."

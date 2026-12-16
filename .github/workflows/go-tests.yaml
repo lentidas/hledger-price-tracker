@@ -9,21 +9,35 @@ on:
     branches:
     - main
 
+permissions:
+  contents: read
+
 jobs:
+  # A skipped job counts as passed for required checks, which a workflow filtered out with `on.<event>.paths` does not.
+  changes-filter:
+    uses: ./.github/workflows/changes-filter.yaml
+    permissions:
+      contents: read
+      pull-requests: read
+
   go-tests:
+    needs: changes-filter
+    if: ${{ needs.changes-filter.outputs.tests == 'true' }}
     runs-on: ubuntu-latest
 
     steps:
     - name: Check out repository
       uses: actions/checkout@v7.0.1
 
-    - name: Set up Go
-      uses: actions/setup-go@v7.0.0
-      with:
-        go-version-file: go.mod
+    # Installs the Go version of go.mod, as mise.toml configures, so CI and local development use the same toolchain.
+    - name: Set up mise
+      uses: jdx/mise-action@v5.4.0
 
     - name: Build code
-      run: go build -v ./...
+      run: mise run build
+
+    - name: Vet code
+      run: mise run vet
 
     - name: Run Go tests
       uses: robherley/go-test-action@v1.1.0

@@ -1,0 +1,12 @@
+# Which files each CI workflow depends on, read by the `changes-filter` workflow. A workflow whose filter matches nothing
+# in a pull request or push has its jobs skipped, and a skipped job still satisfies the required status checks of the `main`
+# ruleset. Keep these in sync when adding a file that a workflow reads.
+
+tests:
+- '**/*.go'
+- go.mod
+- go.sum
+- mise.toml
+- .github/path-filters.yaml
+- .github/workflows/changes-filter.yaml
+- .github/workflows/go-tests.yaml

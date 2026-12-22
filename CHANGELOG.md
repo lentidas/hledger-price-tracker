@@ -1,5 +1,30 @@
 # Changelog
 
+## [0.1.20](https://github.com/lentidas/hledger-price-tracker/compare/v0.1.19...v0.1.20) (2026-12-22)
+
+
+### Miscellaneous Chores
+
+* **deps:** update actions/checkout action [skip ci] ([#95](https://github.com/lentidas/hledger-price-tracker/issues/95)) ([c3c5d1a](https://github.com/lentidas/hledger-price-tracker/commit/c3c5d1abc60169d6775205f5cace6f8dbf573d06))
+* **deps:** update actions/checkout action [skip ci] ([#99](https://github.com/lentidas/hledger-price-tracker/issues/99)) ([39e1e23](https://github.com/lentidas/hledger-price-tracker/commit/39e1e2372466cf0427917a6630d89ddbd4b47e74))
+* **deps:** update actions/create-github-app-token action to v3.5.0 ([597b94d](https://github.com/lentidas/hledger-price-tracker/commit/597b94d2a13b7efa312e03ea7cdf763865c8c783))
+* **deps:** update actions/create-github-app-token action to v3.5.0 ([77f6459](https://github.com/lentidas/hledger-price-tracker/commit/77f64594ca2dfccbff20cb293a0fcbd1c84abfdf))
+* **deps:** update actions/setup-go action [skip ci] ([#96](https://github.com/lentidas/hledger-price-tracker/issues/96)) ([140162b](https://github.com/lentidas/hledger-price-tracker/commit/140162b5181809ae80f4053cebe843d7a6b7b150))
+* **deps:** update actions/setup-go action [skip ci] ([#98](https://github.com/lentidas/hledger-price-tracker/issues/98)) ([9badbdc](https://github.com/lentidas/hledger-price-tracker/commit/9badbdc5d5c7b9d346e8b2471a64cf13b6024f8c))
+* **deps:** update googleapis/release-please-action action to v5.0.3 ([#105](https://github.com/lentidas/hledger-price-tracker/issues/105)) ([cc47226](https://github.com/lentidas/hledger-price-tracker/commit/cc4722615de1e2cd51bfe4bc6c38a698083f44fd))
+* **deps:** update googleapis/release-please-action action to v5.0.4 ([#109](https://github.com/lentidas/hledger-price-tracker/issues/109)) ([c8cbcc6](https://github.com/lentidas/hledger-price-tracker/commit/c8cbcc649480f94818f50e01cd063ff5447ae369))
+* **deps:** update goreleaser/goreleaser-action action [skip ci] ([#97](https://github.com/lentidas/hledger-price-tracker/issues/97)) ([37ce999](https://github.com/lentidas/hledger-price-tracker/commit/37ce9990a96a0aff156bcc55f7fc67f3fe7d4746))
+* **deps:** update opensource-nepal/commitlint action [skip ci] ([#100](https://github.com/lentidas/hledger-price-tracker/issues/100)) ([2547c26](https://github.com/lentidas/hledger-price-tracker/commit/2547c2669f062dcfae69601d75d80925a92191aa))
+* **deps:** update robherley/go-test-action action [skip ci] ([#91](https://github.com/lentidas/hledger-price-tracker/issues/91)) ([c670259](https://github.com/lentidas/hledger-price-tracker/commit/c6702596a1ef602149bb798ad4649cddf32c35f5))
+* merge pull request [#107](https://github.com/lentidas/hledger-price-tracker/issues/107) from lentidas/ci/rework-ci ([4bdba2e](https://github.com/lentidas/hledger-price-tracker/commit/4bdba2eb0bf4481c54b2c654c209a1a9e296c6a3))
+
+
+### Continuous Integration
+
+* adds schema validation to the release config ([bd56ef5](https://github.com/lentidas/hledger-price-tracker/commit/bd56ef5411939266503d73d483c898a3032e3da8))
+* skips unrelated go tests and adopts mise ([4bdba2e](https://github.com/lentidas/hledger-price-tracker/commit/4bdba2eb0bf4481c54b2c654c209a1a9e296c6a3))
+* skips unrelated go tests and adopts mise ([5747d97](https://github.com/lentidas/hledger-price-tracker/commit/5747d978034e371e32a8cfcfcf73dd70ff683253))
+
 ## [0.1.19](https://github.com/lentidas/hledger-price-tracker/compare/v0.1.18...v0.1.19) (2026-05-22)
 
 

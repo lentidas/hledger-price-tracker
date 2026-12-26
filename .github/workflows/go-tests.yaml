@@ -31,7 +31,7 @@ jobs:
 
     # Installs the Go version of go.mod, as mise.toml configures, so CI and local development use the same toolchain.
     - name: Set up mise
-      uses: jdx/mise-action@v5.4.0
+      uses: jdx/mise-action@v5.7.1
 
     - name: Build code
       run: mise run build

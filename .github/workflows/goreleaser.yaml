@@ -28,7 +28,7 @@ jobs:
         persist-credentials: false
 
     - name: Set up mise
-      uses: jdx/mise-action@v5.4.0
+      uses: jdx/mise-action@v5.7.1
 
     # A tag can be pushed independently of the tests workflow, so never publish a commit whose tests were not run.
     - name: Run Go tests

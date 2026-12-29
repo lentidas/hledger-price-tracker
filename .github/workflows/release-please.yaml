@@ -11,6 +11,9 @@ on:
 jobs:
   release-please:
     runs-on: ubuntu-latest
+    outputs:
+      release_created: ${{ steps.release-please.outputs.release_created }}
+      tag_name: ${{ steps.release-please.outputs.tag_name }}
 
     steps:
     - name: Generate authentication token from GitHub App
@@ -31,3 +34,16 @@ jobs:
         token: ${{ steps.app-token.outputs.token }}
         config-file: .release-please-config.json
         manifest-file: .release-please-manifest.json
+
+  goreleaser:
+    needs: release-please
+    # Also runs if release-please failed on the pull request step, which comes after it has created the draft release.
+    if: ${{ !cancelled() && needs.release-please.outputs.release_created == 'true' }}
+    uses: ./.github/workflows/goreleaser.yaml
+    permissions:
+      contents: read
+    with:
+      tag: ${{ needs.release-please.outputs.tag_name }}
+    secrets:
+      REPOSITORY_BOT_APP_ID: ${{ secrets.REPOSITORY_BOT_APP_ID }}
+      REPOSITORY_BOT_PRIVATE_KEY: ${{ secrets.REPOSITORY_BOT_PRIVATE_KEY }}

@@ -1,10 +1,26 @@
 ---
 name: "goreleaser"
 
+# Publishes the draft release that release-please created for a tag. It is called by the release-please workflow, or run by
+# hand to resume a failed release. It is not triggered by the tag itself, which is pushed before the draft exists.
 on:
-  push:
-    tags:
-    - '*'
+  workflow_call:
+    inputs:
+      tag:
+        required: true
+        type: string
+    secrets:
+      REPOSITORY_BOT_APP_ID:
+        required: true
+      REPOSITORY_BOT_PRIVATE_KEY:
+        required: true
+
+  workflow_dispatch:
+    inputs:
+      tag:
+        description: "Tag of the draft release to publish, such as v1.2.3"
+        required: true
+        type: string
 
 jobs:
   goreleaser:
@@ -20,9 +36,20 @@ jobs:
         owner: ${{ github.repository_owner }}
         permission-contents: write
 
+    # GoReleaser would create a missing release itself, without notes, and an immutable release cannot be redone. It finds
+    # the draft by its name, which release-please sets to the tag.
+    - name: Check that the draft release exists
+      env:
+        GH_TOKEN: ${{ steps.app-token.outputs.token }}
+        TAG: ${{ inputs.tag }}
+      run: |
+        release="$(gh release view "$TAG" --repo "$GITHUB_REPOSITORY" --json isDraft,name --jq '"\(.isDraft) \(.name)"')"
+        [ "$release" = "true $TAG" ] || { echo "no draft release named $TAG (found: $release)" >&2; exit 1; }
+
     - name: Check out repository
       uses: actions/checkout@v7.0.1
       with:
+        ref: refs/tags/${{ inputs.tag }}
         token: ${{ steps.app-token.outputs.token }}
         fetch-depth: 0
         persist-credentials: false
@@ -30,7 +57,7 @@ jobs:
     - name: Set up mise
       uses: jdx/mise-action@v5.8.0
 
-    # A tag can be pushed independently of the tests workflow, so never publish a commit whose tests were not run.
+    # The release does not wait for the tests workflow, so never publish a commit whose tests were not run.
     - name: Run Go tests
       run: mise run test
 
@@ -42,3 +69,4 @@ jobs:
         args: release --clean
       env:
         GITHUB_TOKEN: ${{ steps.app-token.outputs.token }}
+        GORELEASER_CURRENT_TAG: ${{ inputs.tag }}

@@ -36,5 +36,12 @@ archives:
   - goos: windows
     formats: [zip]
 
+# release-please creates the release as a draft holding the notes. GoReleaser attaches the artifacts to it and only then
+# publishes it, because the assets of a published immutable release cannot change.
+release:
+  use_existing_draft: true
+  # Lets a rerun overwrite the assets left by a partial upload.
+  replace_existing_artifacts: true
+
 changelog:
   disable: true

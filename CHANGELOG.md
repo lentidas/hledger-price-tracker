@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.1.21](https://github.com/lentidas/hledger-price-tracker/compare/v0.1.20...v0.1.21) (2026-12-30)
+
+
+### Bug Fixes
+
+* **deps:** update module github.com/spf13/pflag to v1.1.0 ([#103](https://github.com/lentidas/hledger-price-tracker/issues/103)) ([ea89c5d](https://github.com/lentidas/hledger-price-tracker/commit/ea89c5dec82befafd8b732f1f5846633e1c6fb23))
+
 ## [0.1.20](https://github.com/lentidas/hledger-price-tracker/compare/v0.1.19...v0.1.20) (2026-12-29)
 
 

@@ -55,7 +55,7 @@ jobs:
         persist-credentials: false
 
     - name: Set up mise
-      uses: jdx/mise-action@v5.8.0
+      uses: jdx/mise-action@v5.9.0
 
     # The release does not wait for the tests workflow, so never publish a commit whose tests were not run.
     - name: Run Go tests

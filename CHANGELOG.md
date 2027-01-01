@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.1.22](https://github.com/lentidas/hledger-price-tracker/compare/v0.1.21...v0.1.22) (2027-01-01)
+
+
+### Continuous Integration
+
+* **deps:** update jdx/mise-action action to v5.9.0 ([#113](https://github.com/lentidas/hledger-price-tracker/issues/113)) ([dbab385](https://github.com/lentidas/hledger-price-tracker/commit/dbab38537ec0708bf4c4247c3100db09a4050950))
+
 ## [0.1.21](https://github.com/lentidas/hledger-price-tracker/compare/v0.1.20...v0.1.21) (2026-12-30)
 
 
